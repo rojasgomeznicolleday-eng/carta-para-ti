@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una carta para ti 🩵</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  background:
+    radial-gradient(circle at 15% 20%, white 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 30%, white 0 4px, transparent 5px),
+    linear-gradient(135deg, #dff5ff, #c8e8f7, #edfaff);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  overflow-x: hidden;
+}
+
+
+/* 🌸 FLORES */
+
+.flor {
+  position: fixed;
+  font-size: 42px;
+  opacity: .65;
+
+  animation: flotar 5s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+.flor1 {
+  top: 8%;
+  left: 5%;
+}
+
+.flor2 {
+  top: 12%;
+  right: 6%;
+
+  animation-delay: 1s;
+}
+
+.flor3 {
+  bottom: 10%;
+  left: 7%;
+
+  animation-delay: 2s;
+}
+
+.flor4 {
+  bottom: 7%;
+  right: 7%;
+
+  animation-delay: 3s;
+}
+
+@keyframes flotar {
+
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+
+}
+
+
+/* 💌 PANTALLA DEL SOBRE */
+
+.pantalla-sobre {
+  text-align: center;
+
+  animation: aparecer 1.2s ease;
+}
+
+.pantalla-sobre h1 {
+  color: #578da8;
+
+  font-weight: normal;
+
+  font-size: 30px;
+
+  margin-top: 20px;
+}
+
+.pantalla-sobre p {
+  color: #527080;
+
+  font-size: 17px;
+}
+
+
+/* SOBRE */
+
+.sobre {
+  width: 260px;
+  height: 175px;
+
+  background: #a9d9ee;
+
+  border-radius: 10px;
+
+  margin: auto;
+
+  position: relative;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 15px 30px rgba(70,130,160,.25);
+
+  transition: transform .3s ease;
+}
+
+.sobre:hover {
+  transform: scale(1.04);
+}
+
+
+/* Triángulo superior */
+
+.sobre::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+
+  border-top: 95px solid #8fc8df;
+
+  z-index: 2;
+}
+
+
+/* Parte inferior */
+
+.sobre::after {
+  content: "💌";
+
+  position: absolute;
+
+  font-size: 55px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -25%);
+
+  z-index: 3;
+}
+
+
+/* TEXTO DEL SOBRE */
+
+.abrir {
+  margin-top: 25px;
+
+  color: #578da8;
+
+  font-size: 18px;
+
+  animation: latido 1.8s infinite;
+}
+
+@keyframes latido {
+
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .55;
+  }
+
+}
+
+
+/* 💌 CARTA */
+
+.carta {
+
+  display: none;
+
+  width: 100%;
+  max-width: 650px;
+
+  background: rgba(255,255,255,.94);
+
+  border: 2px solid rgba(145,198,220,.5);
+
+  border-radius: 25px;
+
+  padding: 45px 35px;
+
+  box-shadow:
+    0 20px 50px rgba(72,132,160,.20);
+
+  animation: cartaAparecer 1.2s ease;
+
+}
+
+@keyframes cartaAparecer {
+
+  from {
+    opacity: 0;
+    transform: scale(.8) translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+}
+
+
+/* DECORACIÓN */
+
+.decoracion {
+
+  text-align: center;
+
+  color: #75abc5;
+
+  font-size: 25px;
+
+  letter-spacing: 8px;
+
+  margin-bottom: 15px;
+
+}
+
+
+.titulo {
+
+  text-align: center;
+
+  color: #578da8;
+
+  font-size: 35px;
+
+  font-weight: normal;
+
+}
+
+
+.linea {
+
+  width: 100px;
+  height: 2px;
+
+  background: #a9d2e4;
+
+  margin: 25px auto 30px;
+
+}
+
+
+/* TEXTO */
+
+.mensaje {
+
+  color: #405d6a;
+
+  font-size: 18px;
+
+  line-height: 1.9;
+
+}
+
+
+.saludo {
+
+  color: #578da8;
+
+  font-size: 21px;
+
+}
+
+
+.firma {
+
+  text-align: right;
+
+  margin-top: 35px;
+
+  color: #578da8;
+
+  font-style: italic;
+
+  font-size: 18px;
+
+}
+
+
+/* ✨ BOTÓN CANVA */
+
+.boton-container {
+
+  text-align: center;
+
+  margin-top: 40px;
+
+}
+
+
+.boton {
+
+  display: inline-block;
+
+  padding: 15px 32px;
+
+  background: #78b3cf;
+
+  color: white;
+
+  text-decoration: none;
+
+  border-radius: 30px;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 16px;
+
+  box-shadow:
+    0 8px 20px rgba(75,137,165,.25);
+
+  transition: .3s;
+
+}
+
+
+.boton:hover {
+
+  background: #609ebc;
+
+  transform: translateY(-3px);
+
+}
+
+
+/* 📱 CELULAR */
+
+@media (max-width: 600px) {
+
+  .carta {
+    padding: 35px 24px;
+  }
+
+  .titulo {
+    font-size: 29px;
+  }
+
+  .mensaje {
+    font-size: 16px;
+  }
+
+  .sobre {
+    width: 230px;
+    height: 155px;
+  }
+
+  .sobre::before {
+    border-left-width: 115px;
+    border-right-width: 115px;
+    border-top-width: 85px;
+  }
+
+}
+
+
+/* ANIMACIÓN */
+
+@keyframes aparecer {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- 🌸 FLORES -->
+
+<div class="flor flor1">🌸</div>
+<div class="flor flor2">🌷</div>
+<div class="flor flor3">🪻</div>
+<div class="flor flor4">🌼</div>
+
+
+<!-- 💌 SOBRE -->
+
+<div class="pantalla-sobre" id="sobrePantalla">
+
+  <div class="sobre" onclick="abrirCarta()"></div>
+
+  <h1>Tengo algo para ti 🩵</h1>
+
+  <p class="abrir">
+    Toca el sobre para abrirlo 💌
+  </p>
+
+</div>
+
+
+<!-- 💌 CARTA -->
+
+<main class="carta" id="carta">
+
+  <div class="decoracion">
+    ✿　❀　✿
+  </div>
+
+
+  <h1 class="titulo">
+    Una carta para ti 🩵
+  </h1>
+
+
+  <div class="linea"></div>
+
+
+  <div class="mensaje">
+
+    <p class="saludo">
+      Hola, tú. 🩵
+    </p>
+
+
+    <p>
+      Quería hacerte algo diferente,
+      algo que pudieras guardar y volver
+      a mirar cuando quisieras.
+    </p>
+
+
+    <p>
+      Hay cosas que a veces son difíciles
+      de decir en persona, así que decidí
+      escribirlas aquí.
+    </p>
+
+
+    <p>
+      Espero que cuando leas esto puedas
+      sentir todo el cariño con el que
+      hice esta pequeña sorpresa.
+    </p>
+
+
+    <p>
+      Y todavía falta una cosa...
+      ✨
+    </p>
+
+  </div>
+
+
+  <div class="firma">
+
+    Con cariño,<br>
+
+    <strong>Nicolle 🩵</strong>
+
+  </div>
+
+
+  <!-- 🎨 BOTÓN PARA CANVA -->
+
+  <div class="boton-container">
+
+    <a
+      class="boton"
+      href="https://canva.link/ziq5fsoaqij7bbm"
+      target="_blank">
+
+      ✨ Ver mi sorpresa ✨
+
+    </a>
+
+  </div>
+
+
+</main>
+
+
+<script>
+
+function abrirCarta() {
+
+  document.getElementById("sobrePantalla").style.display = "none";
+
+  document.getElementById("carta").style.display = "block";
+
+}
+
+</script>
+
+
+</body>
+  </html>
